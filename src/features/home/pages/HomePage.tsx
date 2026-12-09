@@ -1,4 +1,5 @@
 import { NavLink } from "react-router";
+import { TextEntryForm } from "../components/TextEntryForm";
 
 export default function HomePage() {
   return (
@@ -15,6 +16,9 @@ export default function HomePage() {
       <NavLink className="mx-auto" to="/categories">Categories</NavLink>
       <NavLink className="mx-auto" to="/account">Account</NavLink>
     </nav>
+    <div className="flex w-full justify-center mt-5">
+    <TextEntryForm/>
+    </div>
     </>
   );
 }

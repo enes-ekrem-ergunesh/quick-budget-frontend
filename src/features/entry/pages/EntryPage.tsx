@@ -31,7 +31,7 @@ export default function EntryPage() {
   }
 
   if (loading) return;
-  else if (categories.length == 0) return;
+  // else if (categories.length == 0) return;
   return (
     <>
       <NavLink className="absolute top-3 left-3" to="/">

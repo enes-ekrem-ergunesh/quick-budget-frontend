@@ -11,11 +11,11 @@ export async function HttpErrorHandler(
   const res_json = (await res.json()) as ApiResponseJson;
   let description: string;
   let title_source = "";
-  if (typeof(res_json.detail) === "string") description = res_json.detail
+  if (typeof res_json.detail === "string") description = res_json.detail;
   else {
     const detail = res_json.detail[0];
     description = `${detail.input} ${detail.msg}`;
-    if (detail.type == 'value_error') title_source = "Value Error";
+    if (detail.type == "value_error") title_source = "Value Error";
     ttl = 5000;
   }
 
@@ -29,8 +29,8 @@ export async function HttpErrorHandler(
     switch (res_status) {
       case 401:
         setAlert("Unauthorized", description, "danger", ttl);
-        window.location.href = "/login"
-        return
+        if (!window.location.href.endsWith('/login')) window.location.href = "/login";
+        return;
       case 409:
         setAlert(title_source + "Unauthorized", description, "danger", ttl);
         return;

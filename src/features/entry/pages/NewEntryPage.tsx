@@ -57,13 +57,14 @@ export default function NewEntryPage() {
         navigate("/entries");
       }
     } catch (error) {
-      const type_error = error as TypeError;
-      setAlert("Patch Entry Error", type_error.message, "danger");
+      if (error instanceof TypeError) {
+        setAlert("New Entry Error", error.message, "danger");
+      }
     }
   }
 
   if (loading) return;
-  else if (categoryItems.length == 0) return;
+  // else if (categoryItems.length == 0) return;
 
   return (
     <>
