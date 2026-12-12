@@ -1,0 +1,81 @@
+import {
+  useReactMediaRecorder,
+  type StatusMessages,
+} from "react-media-recorder";
+import { Mic, AudioLines, Save } from "lucide-react";
+import type { EntryModel } from "@/features/entry/types";
+import { apiPostQuickAudioEntry } from "../api";
+import { setAlert } from "@/features/alert/components/Alert";
+import { useEffect } from "react";
+
+function RecordButton({ status }: { status: StatusMessages }) {
+  if (status == "idle") {
+    return <Mic className="text-blue-700 size-16" />;
+  } else if (status == "recording") {
+    return <AudioLines className="text-red-700 size-16" />;
+  } else if (status == "stopped") {
+    return <Save className="text-green-700 size-16" />;
+  } else {
+  }
+}
+
+export function AudioEntryForm() {
+  const { status, startRecording, stopRecording, mediaBlobUrl } =
+    useReactMediaRecorder({
+      audio: true,
+      video: false,
+    });
+  useEffect(() => {
+    if (!localStorage.getItem("audio_recorder_mime_type")) getMimeType();
+  }, []);
+  async function getMimeType() {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const recorder = new MediaRecorder(stream);
+    recorder.ondataavailable = (event) => {
+      localStorage.setItem(
+        "audio_recorder_mime_type",
+        event.data.type.split(";")[0],
+      );
+      console.log("Blob MIME:", event.data.type);
+    };
+    recorder.start();
+    setTimeout(() => recorder.stop(), 3000);
+  }
+  async function handleSend() {
+    if (!mediaBlobUrl) {
+      setAlert("Audio Error", "Audio is not recorded properly", "danger");
+      return;
+    }
+    try {
+      const entry: EntryModel = await (
+        await apiPostQuickAudioEntry(mediaBlobUrl)
+      )?.json();
+      console.log(entry);
+    } catch (error) {
+      console.log("Audio Send Error: ", error);
+    }
+  }
+  async function handleClick() {
+    switch (status) {
+      case "idle":
+        startRecording();
+        return;
+      case "recording":
+        stopRecording();
+        return;
+      case "stopped":
+        await handleSend();
+        return;
+      default:
+        return;
+    }
+  }
+
+  return (
+    <>
+      <button onClick={() => handleClick()}>
+        <RecordButton status={status} />
+      </button>
+    </>
+  );
+}
