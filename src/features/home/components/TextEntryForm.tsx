@@ -10,15 +10,17 @@ import { postQuickTextEntryFormFields } from "../constants";
 import type { EntryModel } from "@/features/entry/types";
 import { apiPostQuickTextEntry } from "../api";
 import { setAlert } from "@/features/alert/components/Alert";
+import { MissingAccessTokenError } from "@/lib/custom-errors";
+import { useNavigate } from "react-router";
 
 export function TextEntryForm() {
+  let navigate = useNavigate();
   async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     const formData = new FormData(e.target);
     const textEntry = formData
       .get(postQuickTextEntryFormFields.text_entry)
       ?.toString();
-    console.log(textEntry);
 
     try {
       const entry: EntryModel = await (
@@ -32,6 +34,10 @@ export function TextEntryForm() {
     } catch (error) {
       if (error instanceof TypeError) {
         setAlert("New Entry", error.message, "danger");
+      }
+      else if (error instanceof MissingAccessTokenError) {
+        navigate("/login");
+        setAlert("Session", "Session was not found. Logged out", "info");
       }
     }
   }

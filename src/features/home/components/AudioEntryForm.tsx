@@ -7,6 +7,8 @@ import type { EntryModel } from "@/features/entry/types";
 import { apiPostQuickAudioEntry } from "../api";
 import { setAlert } from "@/features/alert/components/Alert";
 import { useEffect } from "react";
+import { MissingAccessTokenError } from "@/lib/custom-errors";
+import { useNavigate } from "react-router";
 
 function RecordButton({ status }: { status: StatusMessages }) {
   if (status == "idle") {
@@ -20,6 +22,7 @@ function RecordButton({ status }: { status: StatusMessages }) {
 }
 
 export function AudioEntryForm() {
+  let navigate = useNavigate();
   const { status, startRecording, stopRecording, mediaBlobUrl } =
     useReactMediaRecorder({
       audio: true,
@@ -52,7 +55,12 @@ export function AudioEntryForm() {
       )?.json();
       console.log(entry);
     } catch (error) {
-      console.log("Audio Send Error: ", error);
+      if (error instanceof TypeError) {
+        console.log("Audio Send Error: ", error);
+      } else if (error instanceof MissingAccessTokenError) {
+        navigate("/login");
+        setAlert("Session", "Session was not found. Logged out", "info");
+      }
     }
   }
   async function handleClick() {

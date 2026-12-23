@@ -16,7 +16,7 @@ export function LogoutButton() {
     } catch (error) {
       if (error instanceof MissingAccessTokenError) {
         navigate("/login");
-        setAlert("Logout", "Access Token was not found. Logged out", "info");
+        setAlert("Session", "Session was not found. Logged out", "info");
       } else if (error instanceof TypeError) {
         setAlert("Logout Error", error.message, "danger");
       }

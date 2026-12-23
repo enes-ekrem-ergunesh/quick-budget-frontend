@@ -29,7 +29,10 @@ export async function HttpErrorHandler(
     switch (res_status) {
       case 401:
         setAlert("Unauthorized", description, "danger", ttl);
-        if (!window.location.href.endsWith('/login')) window.location.href = "/login";
+        if (!window.location.href.endsWith("/login"))
+          setTimeout(() => {
+            window.location.href = "/login";
+          }, 2000);
         return;
       case 409:
         setAlert(title_source + "Unauthorized", description, "danger", ttl);

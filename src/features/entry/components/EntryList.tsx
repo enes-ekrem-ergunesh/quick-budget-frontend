@@ -41,7 +41,7 @@ function Entry({
               <ItemDescription
                 className={`text-base font-bold  ${entry.type === "income" ? "text-green-400" : "text-red-400"}`}
               >
-                {entry.amount.toFixed(2)}
+                {entry.amount ? entry.amount : "-"}
               </ItemDescription>
             </ItemActions>
           </a>
@@ -86,6 +86,7 @@ export function EntryList({
       <ItemGroup className="w-full">
         {entries.map((entry) => (
           <Entry
+            key={entry.id}
             entry={entry}
             category={categories.find((c) => c.id === entry.category_id)}
           />
