@@ -56,7 +56,7 @@ export function AudioEntryForm() {
       console.log(entry);
     } catch (error) {
       if (error instanceof TypeError) {
-        console.log("Audio Send Error: ", error);
+        setAlert("New Entry", error.message, "danger");
       } else if (error instanceof MissingAccessTokenError) {
         navigate("/login");
         setAlert("Session", "Session was not found. Logged out", "info");

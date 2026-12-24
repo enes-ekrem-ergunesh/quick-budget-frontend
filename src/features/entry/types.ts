@@ -25,6 +25,7 @@ export interface EntryModel {
   id: string;
   user_id: string;
   category_id: string | null;
+  status: string;
   title: string;
   amount: string | null;
   currency: string | null;
@@ -39,4 +40,26 @@ export interface EntryModel {
 export interface CategoryItem {
   label: string;
   value: string;
+}
+
+export function EntryStatus(status: string) {
+  switch (status) {
+    case "transcribing": {
+      return "Transcribing";
+    }
+    case "extracting": {
+      return "Extracting";
+    }
+    case "needs_review": {
+      return "Needs review";
+    }
+    case "failed": {
+      return "Failed";
+    }
+    case "completed": {
+      return "Completed";
+    }
+    default:
+      throw new Error("Unexpected entry status value");
+  }
 }

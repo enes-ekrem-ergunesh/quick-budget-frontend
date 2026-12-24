@@ -10,7 +10,7 @@ import {
 import { useEffect, useState } from "react";
 import { setAlert } from "@/features/alert/components/Alert";
 import { useNavigate } from "react-router";
-import type { EntryModel } from "../types";
+import { EntryStatus, type EntryModel } from "../types";
 import { apiGetEntry } from "../api";
 import type { CategoryModel } from "@/features/category/types";
 
@@ -34,7 +34,7 @@ function Entry({
           <a href="#" onClick={handleOnClick}>
             <ItemMedia className="my-auto text-lg">{category?.emoji}</ItemMedia>
             <ItemContent className="ms-2">
-              <ItemTitle className="text-base">{entry.title}</ItemTitle>
+              <ItemTitle className="text-base">{entry.status == "completed"?entry.title: EntryStatus(entry.status)}</ItemTitle>
               <ItemDescription>{category?.title}</ItemDescription>
             </ItemContent>
             <ItemActions>

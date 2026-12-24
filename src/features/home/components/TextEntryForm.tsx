@@ -34,8 +34,7 @@ export function TextEntryForm() {
     } catch (error) {
       if (error instanceof TypeError) {
         setAlert("New Entry", error.message, "danger");
-      }
-      else if (error instanceof MissingAccessTokenError) {
+      } else if (error instanceof MissingAccessTokenError) {
         navigate("/login");
         setAlert("Session", "Session was not found. Logged out", "info");
       }
