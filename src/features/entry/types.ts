@@ -59,6 +59,9 @@ export function EntryStatus(status: string) {
     case "completed": {
       return "Completed";
     }
+    case "processing": {
+      return "Processing";
+    }
     default:
       throw new Error("Unexpected entry status value");
   }
