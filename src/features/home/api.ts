@@ -65,6 +65,6 @@ export async function apiPostQuickAudioEntry(blob_url: string) {
   });
   if (res.status == 200) return res;
   else {
-    HttpErrorHandler(res);
+    await HttpErrorHandler(res);
   }
 }

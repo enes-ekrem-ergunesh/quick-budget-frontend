@@ -23,7 +23,7 @@ function RecordButton({ status }: { status: StatusMessages }) {
 
 export function AudioEntryForm() {
   let navigate = useNavigate();
-  const { status, startRecording, stopRecording, mediaBlobUrl } =
+  const { status, startRecording, stopRecording, mediaBlobUrl, clearBlobUrl } =
     useReactMediaRecorder({
       audio: true,
       video: false,
@@ -47,12 +47,18 @@ export function AudioEntryForm() {
   async function handleSend() {
     if (!mediaBlobUrl) {
       setAlert("Audio Error", "Audio is not recorded properly", "danger");
+      clearBlobUrl()
       return;
     }
     try {
       const entry: EntryModel = await (
         await apiPostQuickAudioEntry(mediaBlobUrl)
       )?.json();
+      if(!entry){
+        return
+      }
+      setAlert("New Entry", `Entry created: ${entry.title}`, "success");
+      clearBlobUrl()
       console.log(entry);
     } catch (error) {
       if (error instanceof TypeError) {

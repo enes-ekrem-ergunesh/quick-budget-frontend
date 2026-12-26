@@ -41,6 +41,17 @@ export async function HttpErrorHandler(
         setAlert(title_source, description, "danger", ttl);
         return;
     }
+  } else if (res_status < 600) {
+    ttl = 5000;
+    switch (res_status) {
+      case 500:
+        setAlert("Server Error", description, "danger", ttl);
+        return;
+      default:
+        setAlert(title_source, description, "danger", ttl);
+        return;
+    }
   } else {
+    setAlert(title_source, "Something went wrong, please try again", "danger", ttl);
   }
 }
