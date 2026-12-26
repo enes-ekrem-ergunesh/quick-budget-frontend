@@ -2,7 +2,6 @@ export interface PostEntry {
   category_id: string;
   title: string;
   amount: string;
-  currency: string;
   type: string;
   entry_date: string;
   entry_time: string;
@@ -14,7 +13,6 @@ export interface PatchEntry {
   category_id: string | null;
   title: string;
   amount: string | null;
-  currency: string | null;
   type: string | null;
   entry_date: string | null;
   entry_time: string | null;
@@ -28,7 +26,6 @@ export interface EntryModel {
   status: string;
   title: string;
   amount: string | null;
-  currency: string | null;
   type: string | null;
   entry_date: string | null;
   entry_time: string | null;

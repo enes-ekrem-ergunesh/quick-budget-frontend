@@ -16,7 +16,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { CURRENCIES } from "@/lib/constants";
 import { useState } from "react";
 import { postEntryFormFields } from "../constants";
 import { Textarea } from "@/components/ui/textarea";
@@ -111,7 +110,7 @@ export function NewEntryForm({
           </FieldLabel>
         </RadioGroup>
         <br />
-        {/* Amount & Currency */}
+        {/* Amount*/}
         <div className="flex gap-3">
           <Field>
             <FieldLabel htmlFor={postEntryFormFields.amount}>Amount</FieldLabel>
@@ -122,29 +121,6 @@ export function NewEntryForm({
               value={fieldAmount ? fieldAmount : 0}
               onChange={(e) => updateAmount(e.target.value)}
             />
-          </Field>
-          <Field>
-            <FieldLabel htmlFor={postEntryFormFields.currency}>
-              Currency
-            </FieldLabel>
-            <Select
-              id={postEntryFormFields.currency}
-              items={CURRENCIES}
-              name={postEntryFormFields.currency}
-            >
-              <SelectTrigger>
-                <SelectValue placeholder="Select a currency" />
-              </SelectTrigger>
-              <SelectContent alignItemWithTrigger={false}>
-                <SelectGroup>
-                  {CURRENCIES.map((currency) => (
-                    <SelectItem key={currency.value} value={currency.value}>
-                      {currency.label}
-                    </SelectItem>
-                  ))}
-                </SelectGroup>
-              </SelectContent>
-            </Select>
           </Field>
         </div>
         <br />
@@ -184,16 +160,16 @@ export function NewEntryForm({
         <br />
         {/* Date & Time */}
         <DatePickerTime
-          date={fieldDate ? new Date(fieldDate) : null}
-          setDate={(date) =>
+          _date={fieldDate ? new Date(fieldDate) : null}
+          _setDate={(date) =>
             setFieldDate(
               date
                 ? new Date(date.toString()).toLocaleDateString("en-CA")
                 : null,
             )
           }
-          time={fieldTime}
-          setTime={setFieldTime}
+          _time={fieldTime}
+          _setTime={setFieldTime}
         />
         <br />
         {/* Note */}

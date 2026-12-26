@@ -17,7 +17,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { CURRENCIES } from "@/lib/constants";
 import { DatePickerTime } from "@/components/layout/date-picker-time";
 import { patchEntryFormFields } from "../constants";
 import { Textarea } from "@/components/ui/textarea";
@@ -37,7 +36,6 @@ export function PatchEntryForm({
   const [fieldCategory, setFieldCategory] = useState(patchEntry.category_id);
   const [fieldTitle, setFieldTitle] = useState(patchEntry.title);
   const [fieldAmount, setFieldAmount] = useState(patchEntry.amount);
-  const [fieldCurrency, setFieldCurrency] = useState(patchEntry.currency);
   const [fieldType, setFieldType] = useState(patchEntry.type);
   const [fieldDate, setFieldDate] = useState(patchEntry.entry_date);
   const [fieldTime, setFieldTime] = useState(patchEntry.entry_time);
@@ -54,13 +52,11 @@ export function PatchEntryForm({
     if (fieldTitle) formData.set(patchEntryFormFields.title, fieldTitle);
     if (fieldAmount)
       formData.set(patchEntryFormFields.amount, fieldAmount.toString());
-    if (fieldCurrency)
-      formData.set(patchEntryFormFields.currency, fieldCurrency);
     if (fieldType) formData.set(patchEntryFormFields.type, fieldType);
     if (fieldDate) {
       formData.set(
         patchEntryFormFields.date,
-        new Date(fieldDate).toLocaleDateString("en-CA"),
+        new Date(fieldDate.split(',')[0]).toLocaleDateString("en-CA"),
       );
     }
     if (fieldTime) formData.set(patchEntryFormFields.time, fieldTime);
@@ -134,7 +130,7 @@ export function PatchEntryForm({
           </FieldLabel>
         </RadioGroup>
         <br />
-        {/* Amount & Currency */}
+        {/* Amount */}
         <div className="flex gap-3">
           <Field>
             <FieldLabel htmlFor={patchEntryFormFields.amount}>
@@ -147,31 +143,6 @@ export function PatchEntryForm({
               value={fieldAmount ? fieldAmount : 0}
               onChange={(e) => updateAmount(e.target.value)}
             />
-          </Field>
-          <Field>
-            <FieldLabel htmlFor={patchEntryFormFields.currency}>
-              Currency
-            </FieldLabel>
-            <Select
-              id={patchEntryFormFields.currency}
-              items={CURRENCIES}
-              name={patchEntryFormFields.currency}
-              value={fieldCurrency}
-              onValueChange={(value) => setFieldCurrency(value)}
-            >
-              <SelectTrigger>
-                <SelectValue placeholder="Theme" />
-              </SelectTrigger>
-              <SelectContent alignItemWithTrigger={false}>
-                <SelectGroup>
-                  {CURRENCIES.map((currency) => (
-                    <SelectItem key={currency.value} value={currency.value}>
-                      {currency.label}
-                    </SelectItem>
-                  ))}
-                </SelectGroup>
-              </SelectContent>
-            </Select>
           </Field>
         </div>
         <br />
@@ -215,12 +186,14 @@ export function PatchEntryForm({
         <br />
         {/* Date & Time */}
         <DatePickerTime
-          date={fieldDate ? new Date(fieldDate) : null}
-          setDate={(date) =>
-            setFieldDate(date ? date.toLocaleString("en-CA") : null)
+          _date={fieldDate ? new Date(fieldDate) : null}
+          _setDate={(date) =>
+            {
+              setFieldDate(date ? date.toLocaleString("en-CA") : null)
+            }
           }
-          time={fieldTime}
-          setTime={setFieldTime}
+          _time={fieldTime}
+          _setTime={setFieldTime}
         />
         <br />
         {/* Note */}

@@ -74,7 +74,6 @@ export default function EntryDetailsPage() {
       id: patchEntry.id,
       type: formData.get(patchEntryFormFields.type) as string,
       amount: formData.get(patchEntryFormFields.amount) as string,
-      currency: formData.get(patchEntryFormFields.currency) as string,
       title: formData.get(patchEntryFormFields.title) as string,
       category_id: formData.get(patchEntryFormFields.category) as string,
       entry_date: formData.get(patchEntryFormFields.date) as string,

@@ -15,17 +15,19 @@ import {
 } from "@/components/ui/popover";
 
 export function DatePickerTime({
-  date,
-  setDate,
-  time,
-  setTime,
+  _date,
+  _setDate,
+  _time,
+  _setTime,
 }: {
-  date: Date | null;
-  setDate: React.Dispatch<React.SetStateAction<Date | null>>;
-  time: string | null;
-  setTime: React.Dispatch<React.SetStateAction<string | null>>;
+  _date: Date | null;
+  _setDate: React.Dispatch<React.SetStateAction<Date | null>>;
+  _time: string | null;
+  _setTime: React.Dispatch<React.SetStateAction<string | null>>;
 }) {
   const [open, setOpen] = React.useState(false);
+  const [date, setDate] = React.useState(_date);
+  const [time, setTime] = React.useState(_time);
 
   return (
     <FieldGroup className="flex-row">
@@ -52,6 +54,7 @@ export function DatePickerTime({
               defaultMonth={date?date:undefined}
               onSelect={(date) => {
                 setDate(date?date:null);
+                _setDate(date?date:null);
                 setOpen(false);
               }}
             />
@@ -67,6 +70,7 @@ export function DatePickerTime({
           onChange={(e) => {
             const value = e.target.value
             setTime(value?value:null);
+            _setTime(value?value:null);
           }}
           className="appearance-none bg-background [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
         />

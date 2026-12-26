@@ -43,7 +43,6 @@ export default function NewEntryPage() {
     const form_entry: PostEntry = {
       type: formData.get(postEntryFormFields.type) as string,
       amount: formData.get(postEntryFormFields.amount) as string,
-      currency: formData.get(postEntryFormFields.currency) as string,
       title: formData.get(postEntryFormFields.title) as string,
       category_id: formData.get(postEntryFormFields.category) as string,
       entry_date: formData.get(postEntryFormFields.date) as string,
